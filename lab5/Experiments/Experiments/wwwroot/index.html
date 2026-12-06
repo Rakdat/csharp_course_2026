@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment App</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>Experiment App</h1>
+    <div id="chart">
+        <canvas id="myChart"></canvas>
+    </div>
+
+    <div class="input-container">
+        <label for="repetitions">Repetitions count:</label>
+        <input type="number" id="repetitions" name="repetitions" min="1" max="100000" value="10">
+
+        <div class="radio-group">
+            <label>
+                <input type="radio" name="experimentType" value="ArrayCreation" checked>
+                Array Creation
+            </label>
+            <label>
+                <input type="radio" name="experimentType" value="MethodCall">
+                Method Call
+            </label>
+            <label>
+                <input type="radio" name="experimentType" value="Random">
+                Random Data
+            </label>
+        </div>
+
+        <button id="experimentButton">Experiment</button>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
