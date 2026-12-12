@@ -16,7 +16,7 @@ public class ClockwiseComparer : IComparer<I2DVertex>
         centerY = center.Y;
     }
 
-    public ClockwiseComparer(double centerX, double centerY)
+    private ClockwiseComparer(double centerX, double centerY)
     {
         this.centerX = centerX;
         this.centerY = centerY;
