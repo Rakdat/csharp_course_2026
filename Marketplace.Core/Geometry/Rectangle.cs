@@ -1,5 +1,3 @@
-using System;
-
 namespace Marketplace.Core.Geometry;
 
 public class Rectangle : Polygon

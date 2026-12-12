@@ -8,6 +8,14 @@ public class Square : Rectangle
         var width = CalculateDistance(vertices[0], vertices[1]);
         var height = CalculateDistance(vertices[1], vertices[2]);
 
+        ValidateSides();
+    }
+    
+    private void ValidateSides()
+    {
+        var width = CalculateDistance(vertices[0], vertices[1]);
+        var height = CalculateDistance(vertices[1], vertices[2]);
+
         if (Math.Abs(width - height) > Epsilon)
             throw new ArgumentException("У квадрата все стороны должны быть равны.");
     }

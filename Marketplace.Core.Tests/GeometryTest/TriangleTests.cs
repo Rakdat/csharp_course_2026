@@ -1,6 +1,6 @@
 using Marketplace.Core.Geometry;
 
-namespace Marketplace.Core.Tests.Geometry;
+namespace Marketplace.Core.Tests.GeometryTest;
 
 public class TriangleTests
 {
