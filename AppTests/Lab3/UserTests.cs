@@ -1,5 +1,4 @@
 using App.Lab3;
-using NUnit.Framework;
 
 namespace AppTests.Lab3;
 
@@ -14,17 +13,13 @@ public class UserTests
     [TestCase("375-29-123-45-67", "+375291234567", TestName = "Valid_International_Belarus_NoPlus_GetsAppended")]
     [TestCase("1234567890", "+1234567890", TestName = "Valid_Boundary_MinLength_10Digits")]
     [TestCase("123456789012345", "+123456789012345", TestName = "Valid_Boundary_MaxLength_15Digits")]
-    public void TryUpdatePhone_ValidPhone_ReturnsTrueAndUpdatesPhone(string inputPhone, string expectedStoredPhone)
+    public void PhoneSetter_ValidPhone_UpdatesPhone(string inputPhone, string expectedStoredPhone)
     {
         var user = new User("testlogin", "111", "Name", "Surname", "123456", "+70000000000");
 
-        var actualSuccess = user.TryUpdatePhone(inputPhone);
+        user.Phone = inputPhone;
 
-        Assert.Multiple(() =>
-        {
-            Assert.That(actualSuccess, Is.True);
-            Assert.That(user.GetPhone(), Is.EqualTo(expectedStoredPhone));
-        });
+        Assert.That(user.Phone, Is.EqualTo(expectedStoredPhone));
     }
 
     [TestCase("123456789", TestName = "Invalid_TooShort_9Digits")]
@@ -34,17 +29,35 @@ public class UserTests
     [TestCase("++79130125163", TestName = "Invalid_DoublePlus")]
     [TestCase("", TestName = "Invalid_EmptyString")]
     [TestCase("   ", TestName = "Invalid_OnlySpaces")]
-    public void TryUpdatePhone_InvalidPhone_ReturnsFalseAndKeepsOldPhone(string inputPhone)
+    public void PhoneSetter_InvalidPhone_ThrowsArgumentExceptionAndKeepsOldPhone(string inputPhone)
     {
         const string initialPhone = "+70000000000";
         var user = new User("testlogin", "111", "Name", "Surname", "123456", initialPhone);
 
-        var actualSuccess = user.TryUpdatePhone(inputPhone);
+        Assert.Multiple(() =>
+        {
+            Assert.Throws<ArgumentException>(() => user.Phone = inputPhone);
+            Assert.That(user.Phone, Is.EqualTo(initialPhone));
+        });
+    }
+
+    [Test]
+    public void DefaultConstructor_SetNonNegativeIdAndCreationTime()
+    {
+        var timeBeforeCreation = DateTime.Now;
+
+        var user = new User
+        {
+            Login = "init_test",
+            Phone = "+79000000000"
+        };
+        var timeAfterCreation = DateTime.Now;
 
         Assert.Multiple(() =>
         {
-            Assert.That(actualSuccess, Is.False);
-            Assert.That(user.GetPhone(), Is.EqualTo(initialPhone));
+            Assert.That(user.Id, Is.GreaterThanOrEqualTo(0));
+            Assert.That(user.RegisterDate, Is.GreaterThanOrEqualTo(timeBeforeCreation.AddMilliseconds(-10)));
+            Assert.That(user.RegisterDate, Is.LessThanOrEqualTo(timeAfterCreation.AddMilliseconds(10)));
         });
     }
 }
