@@ -6,7 +6,7 @@ namespace App.Lab3;
 public class User
 {
     private static int counter = 0;
-
+  
     public int Id { get; init; }
     public DateTime RegisterDate { get; init; }
     public string Login { get; init; }
@@ -80,16 +80,16 @@ public class User
                 {
                     if (!hasExplicitPlus && c == '8')
                         sb.Append('7');
-                    else sb.Append(c);
+                    else
+                        sb.Append(c);
                     isFirstDigit = false;
                 }
                 else
                     sb.Append(c);
             }
             else if (c != ' ' && c != '-' && c != '(' && c != ')')
-            {
                 return false;
-            }
+
         }
 
         var digitsCount = sb.Length - 1;
@@ -98,6 +98,6 @@ public class User
         normalized = sb.ToString();
         return true;
     }
-
+  
     public override string ToString() => $"ID: {Id}, Login: {Login}, PasswordHash: {PasswordHash}, Name: {GetUserFullName()}, Phone: {Phone}, Inn: {Inn}, RegDate: {RegisterDate}";
 }
