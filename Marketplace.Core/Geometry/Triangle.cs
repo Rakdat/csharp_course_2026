@@ -4,12 +4,12 @@ public class Triangle : Polygon
 {
     public Triangle(I2DVertex first, I2DVertex second, I2DVertex third) : base(first, second, third)
     {
-        ValidateVertices();
+        ValidateFigure();
     }
 
     public override double CalculateArea() => CalculateTriangleArea(vertices[0], vertices[1], vertices[2]);
 
-    private void ValidateVertices()
+    protected override void ValidateFigure()
     {
         if (CalculateTriangleArea(vertices[0], vertices[1], vertices[2]) <= Epsilon)
             throw new ArgumentException("Вершины не образуют треугольник.");
