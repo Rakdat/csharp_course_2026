@@ -10,14 +10,8 @@ public class Square : Rectangle
     
     protected override void ValidateFigure()
     {
-        var width = CalculateDistance(vertices[0], vertices[1]);
-        var height = CalculateDistance(vertices[1], vertices[2]);
-
-        ValidateSides();
-    }
-    
-    private void ValidateSides()
-    {
+        base.ValidateFigure();
+        
         var width = CalculateDistance(vertices[0], vertices[1]);
         var height = CalculateDistance(vertices[1], vertices[2]);
 

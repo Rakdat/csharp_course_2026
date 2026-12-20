@@ -20,7 +20,7 @@ public class Rectangle : Polygon
         var da = CalculateDistance(d, a);
 
         if (ab <= Epsilon || bc <= Epsilon || cd <= Epsilon || da <= Epsilon 
-            || IsPerpendicular(a, b, c) && IsPerpendicular(b, c, d) && IsPerpendicular(c, d, a))
+            || !IsPerpendicular(a, b, c) && !IsPerpendicular(b, c, d) && !IsPerpendicular(c, d, a))
             throw new ArgumentException("Вершины не образуют прямоугольник.");
     }
 
