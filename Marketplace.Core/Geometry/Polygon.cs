@@ -22,6 +22,8 @@ public abstract class Polygon : IGeometry
 
     public abstract double CalculateArea();
 
+    protected abstract void ValidateFigure();
+
     protected static double CalculateDistance(I2DVertex first, I2DVertex second)
     {
         var dx = second.X - first.X;
