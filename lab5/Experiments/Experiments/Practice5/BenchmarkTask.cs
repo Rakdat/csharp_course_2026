@@ -1,6 +1,7 @@
 using NUnit.Framework;
 
 namespace Experiments;
+
 public class Benchmark : IBenchmark
 {
     public double MeasureDurationInMs(ITask task, int repetitionCount)
