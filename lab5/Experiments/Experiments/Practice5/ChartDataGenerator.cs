@@ -6,12 +6,12 @@ public static class ChartDataGenerator
 
     public static ChartData GenerateArrayCreationChartData(int repetitions)
     {
-        return Experiments.BuildChartDataForArrayCreation(new Benchmark(), repetitions);
+        return ExperimentsTask.BuildChartDataForArrayCreation(new Benchmark(), repetitions);
     }
 
     public static ChartData GenerateMethodCallChartData(int repetitions)
     {
-        return Experiments.BuildChartDataForMethodCall(new Benchmark(), repetitions);
+        return ExperimentsTask.BuildChartDataForMethodCall(new Benchmark(), repetitions);
     }
 
     public static ChartData GenerateRandomChartData(int repetitions)
