@@ -1,6 +1,6 @@
 namespace Experiments;
 
-public class Experiments
+public class ExperimentsTask
 {
     public static ChartData BuildChartDataForArrayCreation(
         IBenchmark benchmark, int repetitionsCount)
